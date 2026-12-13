@@ -1,0 +1,149 @@
+/*
+  FLAME Circle application: /apply/ section.
+  Layered on /assets/site.css (tokens, header, buttons, footer) and /motion.css (page-intro).
+  Only things the base files don't already provide live here.
+  Contents: 1 local navigation, 2 breadcrumb, 3 page content, 4 table, 5 FAQ,
+            6 form, 7 states and notices, 8 footer addition, 9 media queries.
+*/
+
+/* 1. Local application navigation: the same three links on every /apply/ screen */
+.apply-bar{background:#fff;border-bottom:1px solid var(--line)}
+.apply-nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(.75rem,2.5vw,2rem)}
+.apply-nav-label{font-size:.88rem;font-weight:570;color:var(--muted);margin-right:.25rem}
+.apply-nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 .15rem;border-bottom:3px solid transparent;text-decoration:none;font-weight:560}
+.apply-nav a:link,.apply-nav a:visited{color:var(--ink)}
+.apply-nav a:hover{color:var(--accent);border-bottom-color:var(--silver)}
+.apply-nav a:active{color:var(--accent-hover)}
+.apply-nav a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:720}
+
+/* 2. Breadcrumb, shown inside the dark .page-intro */
+.crumbs{margin-bottom:1.25rem;font-size:.9rem}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:.1rem .5rem;margin:0;padding:0;list-style:none}
+.crumbs li+li::before{content:"/";margin-right:.5rem;color:#a9aeca}
+.crumbs a{display:inline-flex;align-items:center;min-height:32px}
+.apply-main .crumbs li a:link,.apply-main .crumbs li a:visited{color:#e0e2ee}
+.apply-main .crumbs li a:hover,.apply-main .crumbs li a:active{color:#fff}
+.crumbs [aria-current="page"]{color:#fff;font-weight:600}
+.page-intro .button{background:var(--paper);color:var(--ink)}
+.page-intro .button:hover{background:var(--silver);color:var(--ink)}
+.page-intro .text-action,.page-intro .text-action:visited{color:#e0e2ee}
+.page-intro .text-action:hover{color:#fff}
+.page-intro .actions{margin-top:1.5rem}
+.page-intro :focus-visible{outline-color:#fff}
+
+/* 3. Page content */
+.apply-main h2{font-size:clamp(2rem,4vw,3.4rem)}
+.apply-main p a:link,.apply-main li a:link,.apply-main p a:visited,.apply-main li a:visited{color:var(--accent)}
+.apply-main p a:hover,.apply-main li a:hover{color:var(--accent-hover)}
+.apply-main p a:active,.apply-main li a:active{color:var(--ink)}
+.apply-main .invite a.button:link,.apply-main .invite a.button:visited{color:var(--ink)}
+.apply-main .invite a.text-action:link,.apply-main .invite a.text-action:visited{color:#e1e4ee}
+.apply-main .invite a.text-action:hover{color:#fff}
+.apply-figure{margin:0}
+.apply-figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.apply-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.35rem;margin:2rem 0 0;padding:0;list-style:none}
+.apply-steps.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.apply-steps li{border-top:2px solid var(--ink);padding:1.1rem 0 .4rem}
+.apply-steps h3{font-size:1.5rem;margin-bottom:.35em}
+.apply-steps p{margin:0}
+.step-num{display:block;margin-bottom:.4rem;font-size:.88rem;font-weight:570;color:var(--accent)}
+.fact-list{margin:1.25rem 0 1.5rem;padding:0;list-style:none}
+.fact-list li{padding:.7rem 0 .7rem 1.1rem;border-top:1px solid var(--line);border-left:3px solid var(--accent)}
+.fact-list li:last-child{border-bottom:1px solid var(--line)}
+.fact-list li+li{margin-top:-1px}
+.sample-label{display:inline-block;margin:0 0 1rem;padding:.2rem .6rem;background:#fff;border:1px solid var(--line);font-size:.85rem;font-weight:650}
+.format-grid article h3{font-size:1.4rem}
+.format-grid .status{margin-bottom:.4rem}
+.apply-main .grid.three-up{margin-top:1.25rem}
+
+/* 4. Sample month table */
+.table-wrap{overflow-x:auto;margin:1.25rem 0}
+.month-table{width:100%;min-width:34rem;border-collapse:collapse;background:#fff}
+.month-table caption{padding:.75rem 1rem;text-align:left;font-weight:650;background:var(--steel)}
+.month-table th,.month-table td{padding:.8rem 1rem;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.month-table thead th{font-size:.88rem;color:var(--muted);border-top:0}
+.month-table tbody th{font-weight:650}
+
+/* 5. FAQ built on <details>, keyboard-operable with no script */
+.faq{max-width:52rem;margin-top:1.5rem}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px;padding:.5rem 0;font-weight:650;font-size:1.1rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--accent)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{max-width:62ch;margin:0 0 1.1rem}
+
+/* 6. Application form */
+.apply-form{max-width:46rem;display:grid;gap:1.75rem}
+.form-section{display:grid;gap:1.6rem;padding-top:1.75rem;border-top:2px solid var(--ink)}
+.form-section>h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0}
+.q{display:grid;gap:.15rem}
+.q-heading{margin:0;font-size:1.05rem;font-weight:670;line-height:1.4;letter-spacing:0}
+.q-label{display:grid;gap:.15rem}
+.form-intro{max-width:46rem;display:grid;gap:1.25rem;margin-bottom:1.75rem}
+.form-intro p{margin:0}
+.q>label,.q>fieldset>legend{font-size:1.05rem;line-height:1.4}
+.q fieldset{display:grid;gap:0;padding:.75rem 1rem .9rem}
+.q legend{float:none;padding:0 .4rem;max-width:100%}
+.hint{margin:.15rem 0 .3rem;color:var(--muted);font-size:.95rem;line-height:1.5}
+.optional{font-weight:400;color:var(--muted)}
+.apply-form input:not([type="checkbox"]):not([type="radio"]),.apply-form select,.apply-form textarea{max-width:100%}
+.apply-form textarea{min-height:8.5rem;line-height:1.5}
+.apply-form .check{align-items:center;min-height:44px;padding:.35rem 0;cursor:pointer}
+.apply-form .check input{margin:0}
+.apply-form input[type="radio"]{appearance:none;width:1.25rem;height:1.25rem;min-height:0;margin:0;padding:0;flex-shrink:0;background:#fff;border:2px solid #716b65;border-radius:50%;display:inline-block}
+.apply-form input[type="radio"]:checked{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 0 45%,#fff 50%)}
+.apply-form input[type="checkbox"]{margin:0}
+.subgroup{display:grid;gap:.1rem;margin-top:.9rem}
+.subgroup:first-of-type{margin-top:0}
+.counter{margin:.1rem 0 0;font-size:.88rem;color:var(--muted)}
+.apply-form .field-error,.error-summary{color:#8f2d25}
+.field-error{margin:.35rem 0 0;font-weight:650;font-size:.95rem}
+.q.has-error input:not([type="checkbox"]):not([type="radio"]),.q.has-error select,.q.has-error textarea,.q.has-error fieldset{border:2px solid #8f2d25}
+.q.has-error .check input[type="checkbox"],.q.has-error .check input[type="radio"]{outline:2px solid #8f2d25;outline-offset:1px}
+.error-summary{padding:1rem 1.25rem;background:#fff;border:2px solid #8f2d25}
+.error-summary h2{font-size:1.4rem;margin:0 0 .5rem;color:#8f2d25}
+.error-summary ul{margin:0;padding-left:1.2rem}
+.apply-main .error-summary li a:link,.apply-main .error-summary li a:visited{color:#8f2d25;font-weight:650}
+.apply-main .error-summary li a:hover{color:#5f1c17}
+.apply-main .error-summary li a:active{color:#17191e}
+.consent{padding:1rem;background:#fff;border:1px solid var(--line)}
+.consent .check{font-weight:520;align-items:flex-start}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem}
+.form-actions .button{min-width:12rem}
+.form-actions .button[disabled]{opacity:.7;cursor:progress}
+.form-note{margin:0;font-size:.95rem;color:var(--muted);max-width:60ch}
+
+/* 7. Demo mode, status and notices */
+.demo-banner{border-left:4px solid var(--ember);display:grid;gap:.6rem}
+.demo-banner p{margin:0}
+.demo-banner strong{color:#8f2d25}
+.demo-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.5rem}
+.demo-tools .button{min-height:44px;padding:.4rem .9rem;background:transparent;color:var(--ink);border-color:var(--ink)}
+.demo-tools .button:hover{background:var(--steel);color:var(--ink)}
+.demo-tools .check{min-height:44px;padding:0;font-weight:500}
+.submit-status{padding:1rem 1.25rem;background:#fff;border:2px solid #8f2d25;color:#8f2d25}
+.submit-status h2{font-size:1.4rem;margin:0 0 .4rem}
+.submit-status p{margin:0;color:var(--ink)}
+.state-block[hidden]{display:none}
+.confirm-body{max-width:40rem}
+
+/* 8. Footer addition: copyright line spans the footer grid */
+.foot .copyright{grid-column:1/-1;margin:.5rem 0 0;padding-top:1rem;border-top:1px solid var(--dark-line);font-size:.9rem;color:#d1d4ec}
+
+/* 9. Media queries */
+@media(max-width:960px){
+  .apply-steps,.apply-steps.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .apply-steps,.apply-steps.five{grid-template-columns:1fr}
+  .apply-nav-label{flex-basis:100%;margin:.5rem 0 0}
+  .apply-nav a{min-height:44px}
+  .form-actions .button{width:100%}
+  .demo-tools .button{width:100%}
+  .q fieldset{padding:.6rem .75rem .75rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .apply-nav a{transition:color .15s,border-color .15s}
+}
